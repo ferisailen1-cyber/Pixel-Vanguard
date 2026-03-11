@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Gamer - Pre-Order Games</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="img/console-removebg-preview.png" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .countdown-box { background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 15px; }
+        .countdown-item { background: rgba(128,0,128,0.3); border-radius: 10px; min-width: 80px; }
+        .preorder-card { background: #1a1a2e; border-radius: 20px; overflow: hidden; transition: transform 0.3s; }
+        .preorder-card:hover { transform: translateY(-10px); }
+        .release-badge { position: absolute; top: 15px; right: 15px; background: linear-gradient(135deg, #f5576c, #f093fb); padding: 8px 15px; border-radius: 20px; }
+        .bonus-list li { background: rgba(128,0,128,0.2); margin-bottom: 8px; padding: 10px 15px; border-radius: 8px; border-left: 3px solid #800080; }
+        .edition-tab { background: transparent; border: 2px solid #800080; color: #800080; }
+        .edition-tab.active { background: #800080; color: white; }
+    </style>
+</head>
+
+<body>
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
+    </div>
+
+    <!-- Topbar -->
+    <div class="container-fluid bg-dark px-5 d-none d-lg-block">
+        <div class="row gx-0">
+            <div class="col-lg-8 text-center text-lg-start mb-2 mb-lg-0">
+                <div class="d-inline-flex align-items-center" style="height: 45px;">
+                    <small class="me-3 text-light"><i class="fa fa-map-marker-alt me-2"></i>Semarang, Jawa Tengah</small>
+                    <small class="me-3 text-light"><i class="fa fa-phone-alt me-2"></i>+6287760573989</small>
+                    <small class="text-light"><i class="fa fa-envelope-open me-2"></i>pemberani073@gmail.com</small>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end">
+                <div class="d-inline-flex align-items-center" style="height: 45px;">
+                    <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle" href=""><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Navbar -->
+    <div class="container-fluid position-relative p-0">
+        <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
+            <a href="index.html" class="navbar-brand p-0">
+                <h1 class="m-0"><img src="img/console-removebg-preview.png"></h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto py-0">
+                    <a href="index.html" class="nav-item nav-link">Home</a>
+                    <a href="about.html" class="nav-item nav-link">About</a>
+                    <a href="service.html" class="nav-item nav-link">Services</a>
+                    <a href="package.html" class="nav-item nav-link">Packages</a>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Pages</a>
+                        <div class="dropdown-menu m-0">
+                            <a href="destination.html" class="dropdown-item">Popular Games</a>
+                            <a href="booking.html" class="dropdown-item active">Pre-Order</a>
+                            <a href="team.html" class="dropdown-item">Our Team</a>
+                            <a href="testimonial.html" class="dropdown-item">Reviews</a>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="nav-item nav-link">Contact</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid bg-primary py-5 mb-5 hero-header">
+            <div class="container py-5">
+                <div class="row justify-content-center py-5">
+                    <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                        <h1 class="display-3 text-white animated slideInDown">Pre-Order Games</h1>
+                        <p class="fs-5 text-white mb-4">Be the first to play upcoming releases</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Featured Pre-Order with Countdown -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="text-center wow fadeInUp mb-5">
+                <h6 class="section-title bg-white text-center text-primary px-3">COMING SOON</h6>
+                <h1 class="mb-4">Most Anticipated Game</h1>
+            </div>
+            <div class="row g-4 align-items-center">
+                <div class="col-lg-6 wow fadeInLeft">
+                    <div class="position-relative rounded overflow-hidden" style="height: 400px;">
+                        <img src="img/gta 5.jpg" alt="GTA VI" class="img-fluid w-100 h-100" style="object-fit: cover; background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);">
+                        <div class="release-badge">
+                            <i class="fas fa-calendar-alt me-2"></i>2025
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInRight">
+                    <div class="countdown-box p-4">
+                        <h2 class="text-white mb-3">Grand Theft Auto VI</h2>
+                        <p class="text-white-50 mb-4">Return to Vice City in the most anticipated game of the decade. Experience the next generation of open-world gaming.</p>
+                        <h5 class="text-primary mb-3"><i class="fas fa-clock me-2"></i>Release Countdown</h5>
+                        <div class="d-flex gap-3 mb-4">
+                            <div class="countdown-item text-center p-3">
+                                <h3 class="text-white mb-0">365</h3>
+                                <small class="text-white-50">Days</small>
+                            </div>
+                            <div class="countdown-item text-center p-3">
+                                <h3 class="text-white mb-0">12</h3>
+                                <small class="text-white-50">Hours</small>
+                            </div>
+                            <div class="countdown-item text-center p-3">
+                                <h3 class="text-white mb-0">30</h3>
+                                <small class="text-white-50">Mins</small>
+                            </div>
+                            <div class="countdown-item text-center p-3">
+                                <h3 class="text-white mb-0">45</h3>
+                                <small class="text-white-50">Secs</small>
+                            </div>
+                        </div>
+                        <div class="d-flex gap-3 align-items-center">
+                            <span class="text-warning fs-4 fw-bold">IDR 1.299.000</span>
+                            <a href="#preorder-form" class="btn btn-primary btn-lg">Pre-Order Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Upcoming Games Grid -->
+    <div class="container-xxl py-5 bg-light">
+        <div class="container">
+            <div class="text-center wow fadeInUp mb-5">
+                <h6 class="section-title bg-light text-center text-primary px-3">UPCOMING</h6>
+                <h1 class="mb-4">Available for Pre-Order</h1>
+            </div>
+            <div class="row g-4">
+                <!-- Game 1 -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="preorder-card">
+                        <div class="position-relative">
+                            <img src="img/elder.jpg" alt="" class="img-fluid w-100" style="height: 250px; object-fit: cover; background: linear-gradient(135deg, #2d3436, #636e72);">
+                            <span class="release-badge"><i class="fas fa-calendar me-1"></i>Q2 2026</span>
+                        </div>
+                        <div class="p-4">
+                            <h5 class="text-white mb-2">Elder Scrolls VI</h5>
+                            <p class="text-white-50 small mb-3">The next chapter in the legendary RPG series.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-warning fw-bold">IDR 999.000</span>
+                                <a href="https://elderscrolls.bethesda.net/" class="btn btn-sm btn-outline-light">Pre-Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Game 2 -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="preorder-card">
+                        <div class="position-relative">
+                            <img src="img/fable.jpg" alt="" class="img-fluid w-100" style="height: 250px; object-fit: cover; background: linear-gradient(135deg, #2d3436, #636e72);">
+                            <span class="release-badge"><i class="fas fa-calendar me-1"></i>2026</span>
+                        </div>
+                        <div class="p-4">
+                            <h5 class="text-white mb-2">Fable</h5>
+                            <p class="text-white-50 small mb-3">A new beginning for the beloved fantasy franchise.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-warning fw-bold">IDR 899.000</span>
+                                <a href="https://store.steampowered.com/app/2769570/Fable/" class="btn btn-sm btn-outline-light">Pre-Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Game 3 -->
+                <div class="col-lg-4 col-md-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="preorder-card">
+                        <div class="position-relative">
+                            <img src="img/avowed.jpg" alt="" class="img-fluid w-100" style="height: 250px; object-fit: cover; background: linear-gradient(135deg, #2d3436, #636e72);">
+                            <span class="release-badge"><i class="fas fa-calendar me-1"></i>2026</span>
+                        </div>
+                        <div class="p-4">
+                            <h5 class="text-white mb-2">Avowed</h5>
+                            <p class="text-white-50 small mb-3">First-person RPG set in the Pillars of Eternity universe.</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="text-warning fw-bold">IDR 799.000</span>
+                                <a href="https://store.steampowered.com/app/2457220/Avowed/" class="btn btn-sm btn-outline-light">Pre-Order</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pre-Order Benefits -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 wow fadeInLeft">
+                    <h6 class="section-title bg-white text-primary px-3">BENEFITS</h6>
+                    <h1 class="mb-4">Why Pre-Order With Us?</h1>
+                    <ul class="bonus-list list-unstyled">
+                        <li><i class="fas fa-check-circle text-primary me-2"></i>Exclusive in-game items & skins</li>
+                        <li><i class="fas fa-check-circle text-primary me-2"></i>Early access to beta versions</li>
+                        <li><i class="fas fa-check-circle text-primary me-2"></i>10% discount on pre-orders</li>
+                        <li><i class="fas fa-check-circle text-primary me-2"></i>Instant key delivery on release day</li>
+                        <li><i class="fas fa-check-circle text-primary me-2"></i>Full refund if game is cancelled</li>
+                        <li><i class="fas fa-check-circle text-primary me-2"></i>Priority customer support</li>
+                    </ul>
+                </div>
+                <div class="col-lg-6 wow fadeInRight" id="preorder-form">
+                    <div class="bg-dark p-4 rounded">
+                        <h4 class="text-white mb-4"><i class="fas fa-gamepad me-2"></i>Pre-Order Form</h4>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control bg-transparent text-white" placeholder="Your Name">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control bg-transparent text-white" placeholder="Your Email">
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-select bg-transparent text-white">
+                                        <option value="">Select Game</option>
+                                        <option>GTA VI</option>
+                                        <option>Elder Scrolls VI</option>
+                                        <option>Fable</option>
+                                        <option>Avowed</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <select class="form-select bg-transparent text-white">
+                                        <option value="">Select Platform</option>
+                                        <option>PC (Steam)</option>
+                                        <option>PlayStation 5</option>
+                                        <option>Xbox Series X</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <select class="form-select bg-transparent text-white">
+                                        <option value="">Select Edition</option>
+                                        <option>Standard Edition</option>
+                                        <option>Deluxe Edition (+IDR 200.000)</option>
+                                        <option>Ultimate Edition (+IDR 400.000)</option>
+                                    </select>
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control bg-transparent text-white" rows="3" placeholder="Additional Notes (Optional)"></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary w-100 py-3">Submit Pre-Order</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Footer -->
+    <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Quick Links</h4>
+                    <a class="btn btn-link" href="about.html">About Us</a>
+                    <a class="btn btn-link" href="contact.html">Contact Us</a>
+                    <a class="btn btn-link" href="service.html">Services</a>
+                    <a class="btn btn-link" href="package.html">Game Store</a>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Contact</h4>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>Semarang, Jawa Tengah</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+6287760573989</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>pemberani073@gmail.com</p>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Follow Us</h4>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        &copy; 2024 <a class="border-bottom" href="#">Gamer Store</a>. All Rights Reserved.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

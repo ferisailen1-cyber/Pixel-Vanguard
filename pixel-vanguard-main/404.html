@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Gamer - Page Not Found</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="img/console-removebg-preview.png" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .error-section { min-height: 80vh; display: flex; align-items: center; background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f0c29 100%); }
+        .error-code { font-size: 180px; font-weight: 800; background: linear-gradient(135deg, #800080, #f093fb, #800080); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; line-height: 1; text-shadow: none; }
+        .glitch { animation: glitch 1s infinite; }
+        @keyframes glitch {
+            0%, 90%, 100% { transform: translate(0); }
+            92% { transform: translate(-5px, 0); }
+            94% { transform: translate(5px, 0); }
+            96% { transform: translate(-5px, 0); }
+            98% { transform: translate(5px, 0); }
+        }
+        .game-over-text { font-size: 24px; letter-spacing: 10px; color: #f5576c; }
+        .retry-btn { background: linear-gradient(135deg, #800080, #4a0080); border: none; padding: 15px 40px; border-radius: 30px; font-size: 18px; transition: all 0.3s; }
+        .retry-btn:hover { transform: scale(1.05); box-shadow: 0 10px 30px rgba(128,0,128,0.4); }
+        .pixel-art { font-family: 'Courier New', monospace; color: #800080; font-size: 14px; line-height: 1.2; }
+        .floating { animation: floating 3s ease-in-out infinite; }
+        @keyframes floating {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
+    </div>
+
+    <!-- Navbar -->
+    <div class="container-fluid position-relative p-0">
+        <nav class="navbar navbar-expand-lg navbar-dark px-4 px-lg-5 py-3 py-lg-0" style="background: #1a1a2e;">
+            <a href="index.html" class="navbar-brand p-0">
+                <h1 class="m-0"><img src="img/console-removebg-preview.png"></h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto py-0">
+                    <a href="index.html" class="nav-item nav-link">Home</a>
+                    <a href="about.html" class="nav-item nav-link">About</a>
+                    <a href="service.html" class="nav-item nav-link">Services</a>
+                    <a href="package.html" class="nav-item nav-link">Packages</a>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">Pages</a>
+                        <div class="dropdown-menu m-0">
+                            <a href="destination.html" class="dropdown-item">Popular Games</a>
+                            <a href="booking.html" class="dropdown-item">Pre-Order</a>
+                            <a href="team.html" class="dropdown-item">Our Team</a>
+                            <a href="testimonial.html" class="dropdown-item">Reviews</a>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="nav-item nav-link">Contact</a>
+                </div>
+            </div>
+        </nav>
+    </div>
+
+
+    <!-- Error Section -->
+    <section class="error-section">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-lg-8 text-center">
+                    <div class="floating mb-4">
+                        <i class="fas fa-ghost fa-5x text-primary mb-4"></i>
+                    </div>
+                    <p class="game-over-text mb-3">GAME OVER</p>
+                    <h1 class="error-code glitch">404</h1>
+                    <h2 class="text-white mb-4">Level Not Found!</h2>
+                    <p class="text-white-50 mb-5 fs-5">
+                        Oops! Looks like you've wandered into an uncharted territory.<br>
+                        The page you're looking for doesn't exist or has been moved to another dimension.
+                    </p>
+                    
+                    <div class="pixel-art mb-5 d-none d-md-block">
+                        <pre class="text-center">
+    ╔══════════════════════════════════════╗
+    ║  ERROR: PAGE_NOT_FOUND               ║
+    ║  STATUS: MISSION FAILED              ║
+    ║  SOLUTION: RETURN TO HOME BASE       ║
+    ╚══════════════════════════════════════╝
+                        </pre>
+                    </div>
+
+                    <div class="d-flex gap-3 justify-content-center flex-wrap">
+                        <a href="index.html" class="retry-btn text-white text-decoration-none">
+                            <i class="fas fa-redo me-2"></i>Try Again
+                        </a>
+                        <a href="package.html" class="btn btn-outline-light py-3 px-4 rounded-pill">
+                            <i class="fas fa-gamepad me-2"></i>Browse Games
+                        </a>
+                        <a href="contact.html" class="btn btn-outline-light py-3 px-4 rounded-pill">
+                            <i class="fas fa-headset me-2"></i>Get Help
+                        </a>
+                    </div>
+
+                    <div class="mt-5">
+                        <p class="text-white-50 small">
+                            <i class="fas fa-lightbulb me-2"></i>
+                            Tip: Use the navigation menu above to find what you're looking for!
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Links -->
+    <div class="container-fluid bg-dark text-light py-5">
+        <div class="container">
+            <div class="row g-4 justify-content-center text-center">
+                <div class="col-lg-3 col-md-6">
+                    <a href="index.html" class="text-decoration-none">
+                        <div class="p-4 rounded" style="background: rgba(128,0,128,0.2);">
+                            <i class="fas fa-home fa-2x text-primary mb-3"></i>
+                            <h6 class="text-white">Home</h6>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <a href="package.html" class="text-decoration-none">
+                        <div class="p-4 rounded" style="background: rgba(128,0,128,0.2);">
+                            <i class="fas fa-shopping-cart fa-2x text-primary mb-3"></i>
+                            <h6 class="text-white">Game Store</h6>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <a href="destination.html" class="text-decoration-none">
+                        <div class="p-4 rounded" style="background: rgba(128,0,128,0.2);">
+                            <i class="fas fa-fire fa-2x text-primary mb-3"></i>
+                            <h6 class="text-white">Popular Games</h6>
+                        </div>
+                    </a>
+                </div>
+                <div class="col-lg-3 col-md-6">
+                    <a href="contact.html" class="text-decoration-none">
+                        <div class="p-4 rounded" style="background: rgba(128,0,128,0.2);">
+                            <i class="fas fa-envelope fa-2x text-primary mb-3"></i>
+                            <h6 class="text-white">Contact Us</h6>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="container-fluid bg-dark text-light footer pt-4">
+        <div class="container">
+            <div class="copyright py-4">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        &copy; 2024 <a class="border-bottom" href="#">Gamer Store</a>. All Rights Reserved.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

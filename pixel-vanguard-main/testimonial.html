@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <title>Gamer - Reviews</title>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <link href="img/console-removebg-preview.png" rel="icon">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="lib/animate/animate.min.css" rel="stylesheet">
+    <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+    <style>
+        .review-card { background: linear-gradient(145deg, #ffffff, #f8f9fa); border-radius: 20px; border: none; transition: all 0.3s; position: relative; overflow: hidden; }
+        .review-card:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(128,0,128,0.15); }
+        .review-card::before { content: '"'; position: absolute; top: 20px; right: 30px; font-size: 100px; color: rgba(128,0,128,0.1); font-family: Georgia, serif; line-height: 1; }
+        .reviewer-img { width: 70px; height: 70px; border-radius: 50%; object-fit: cover; border: 3px solid #800080; }
+        .rating-badge { background: linear-gradient(135deg, #800080, #4a0080); padding: 5px 15px; border-radius: 20px; }
+        .verified-badge { background: #28a745; padding: 3px 10px; border-radius: 10px; font-size: 11px; }
+        .review-stats { background: linear-gradient(135deg, #1a1a2e, #16213e); border-radius: 20px; }
+        .rating-bar { height: 10px; background: rgba(255,255,255,0.1); border-radius: 10px; overflow: hidden; }
+        .rating-fill { height: 100%; background: linear-gradient(90deg, #ffc107, #ffdb4d); border-radius: 10px; }
+        .highlight-review { background: linear-gradient(135deg, #800080, #4a0080); }
+        .highlight-review .review-card::before { color: rgba(255,255,255,0.1); }
+    </style>
+</head>
+
+<body>
+    <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+        <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status"></div>
+    </div>
+
+    <!-- Topbar -->
+    <div class="container-fluid bg-dark px-5 d-none d-lg-block">
+        <div class="row gx-0">
+            <div class="col-lg-8 text-center text-lg-start mb-2 mb-lg-0">
+                <div class="d-inline-flex align-items-center" style="height: 45px;">
+                    <small class="me-3 text-light"><i class="fa fa-map-marker-alt me-2"></i>Semarang, Jawa Tengah</small>
+                    <small class="me-3 text-light"><i class="fa fa-phone-alt me-2"></i>+6287760573989</small>
+                    <small class="text-light"><i class="fa fa-envelope-open me-2"></i>pemberani073@gmail.com</small>
+                </div>
+            </div>
+            <div class="col-lg-4 text-center text-lg-end">
+                <div class="d-inline-flex align-items-center" style="height: 45px;">
+                    <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle me-2" href=""><i class="fab fa-instagram"></i></a>
+                    <a class="btn btn-sm btn-outline-light btn-sm-square rounded-circle" href=""><i class="fab fa-tiktok"></i></a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Navbar -->
+    <div class="container-fluid position-relative p-0">
+        <nav class="navbar navbar-expand-lg navbar-light px-4 px-lg-5 py-3 py-lg-0">
+            <a href="index.html" class="navbar-brand p-0">
+                <h1 class="m-0"><img src="img/console-removebg-preview.png"></h1>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                <span class="fa fa-bars"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarCollapse">
+                <div class="navbar-nav ms-auto py-0">
+                    <a href="index.html" class="nav-item nav-link">Home</a>
+                    <a href="about.html" class="nav-item nav-link">About</a>
+                    <a href="service.html" class="nav-item nav-link">Services</a>
+                    <a href="package.html" class="nav-item nav-link">Packages</a>
+                    <div class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle active" data-bs-toggle="dropdown">Pages</a>
+                        <div class="dropdown-menu m-0">
+                            <a href="destination.html" class="dropdown-item">Popular Games</a>
+                            <a href="booking.html" class="dropdown-item">Pre-Order</a>
+                            <a href="team.html" class="dropdown-item">Our Team</a>
+                            <a href="testimonial.html" class="dropdown-item active">Reviews</a>
+                        </div>
+                    </div>
+                    <a href="contact.html" class="nav-item nav-link">Contact</a>
+                </div>
+            </div>
+        </nav>
+
+        <div class="container-fluid bg-primary py-5 mb-5 hero-header">
+            <div class="container py-5">
+                <div class="row justify-content-center py-5">
+                    <div class="col-lg-10 pt-lg-5 mt-lg-5 text-center">
+                        <h1 class="display-3 text-white animated slideInDown">Customer Reviews</h1>
+                        <p class="fs-5 text-white mb-4">See what our gamers say about us</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rating Overview -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-4 wow fadeInLeft">
+                    <div class="review-stats p-4 text-center">
+                        <h1 class="display-1 text-white mb-0">4.9</h1>
+                        <div class="text-warning mb-2">
+                            <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                        </div>
+                        <p class="text-white-50 mb-0">Based on 1,250+ reviews</p>
+                    </div>
+                </div>
+                <div class="col-lg-8 wow fadeInRight">
+                    <h6 class="section-title bg-white text-primary px-3">RATINGS</h6>
+                    <h2 class="mb-4">Rating Breakdown</h2>
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-1">
+                            <span class="me-2">5 <i class="fas fa-star text-warning"></i></span>
+                            <div class="rating-bar flex-grow-1 me-2"><div class="rating-fill" style="width: 85%"></div></div>
+                            <span class="text-muted">85%</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-1">
+                            <span class="me-2">4 <i class="fas fa-star text-warning"></i></span>
+                            <div class="rating-bar flex-grow-1 me-2"><div class="rating-fill" style="width: 10%"></div></div>
+                            <span class="text-muted">10%</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-1">
+                            <span class="me-2">3 <i class="fas fa-star text-warning"></i></span>
+                            <div class="rating-bar flex-grow-1 me-2"><div class="rating-fill" style="width: 3%"></div></div>
+                            <span class="text-muted">3%</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-1">
+                            <span class="me-2">2 <i class="fas fa-star text-warning"></i></span>
+                            <div class="rating-bar flex-grow-1 me-2"><div class="rating-fill" style="width: 1%"></div></div>
+                            <span class="text-muted">1%</span>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <div class="d-flex align-items-center mb-1">
+                            <span class="me-2">1 <i class="fas fa-star text-warning"></i></span>
+                            <div class="rating-bar flex-grow-1 me-2"><div class="rating-fill" style="width: 1%"></div></div>
+                            <span class="text-muted">1%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Reviews Grid -->
+    <div class="container-xxl py-5 bg-light">
+        <div class="container">
+            <div class="text-center wow fadeInUp mb-5">
+                <h6 class="section-title bg-light text-center text-primary px-3">TESTIMONIALS</h6>
+                <h1 class="mb-4">What Gamers Say</h1>
+            </div>
+            <div class="row g-4">
+                <!-- Review 1 -->
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.1s">
+                    <div class="review-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="img/gibran.jpg" alt="" class="reviewer-img me-3">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Gibran Rakabuming Raka</h6>
+                                <small class="text-muted">Jakarta, Indonesia</small>
+                            </div>
+                            <span class="rating-badge text-white"><i class="fas fa-star me-1"></i>5.0</span>
+                        </div>
+                        <div class="mb-2">
+                            <span class="verified-badge text-white"><i class="fas fa-check me-1"></i>Verified Purchase</span>
+                            <small class="text-muted ms-2">Black Myth: Wukong</small>
+                        </div>
+                        <p class="mb-0">“Toko game terbaik sejauh ini. Pengiriman sangat cepat dan harganya masuk akal. Key Black Myth: Wukong langsung aktif tanpa kendala. Customer service juga responsif. Sangat direkomendasikan untuk gamer.”</p>
+                    </div>
+                </div>
+                <!-- Review 2 -->
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.2s">
+                    <div class="review-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="img/bahlul.jpg" alt="" class="reviewer-img me-3">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Bahlil Lahadalia</h6>
+                                <small class="text-muted">Semarang, Indonesia</small>
+                            </div>
+                            <span class="rating-badge text-white"><i class="fas fa-star me-1"></i>5.0</span>
+                        </div>
+                        <div class="mb-2">
+                            <span class="verified-badge text-white"><i class="fas fa-check me-1"></i>Verified Purchase</span>
+                            <small class="text-muted ms-2">COD Black Ops 6</small>
+                        </div>
+                        <p class="mb-0">“Pelayanan luar biasa. Sistem pre-order mudah dan transparan. Bonus eksklusif COD Black Ops 6 langsung saya dapatkan. Prosesnya cepat dan aman. Pasti beli lagi di sini.”</p>
+                    </div>
+                </div>
+                <!-- Review 3 -->
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.3s">
+                    <div class="review-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="img/verrel.webp" alt="" class="reviewer-img me-3">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Verrell Bramasta</h6>
+                                <small class="text-muted">Bandung, Indonesia</small>
+                            </div>
+                            <span class="rating-badge text-white"><i class="fas fa-star me-1"></i>4.8</span>
+                        </div>
+                        <div class="mb-2">
+                            <span class="verified-badge text-white"><i class="fas fa-check me-1"></i>Verified Purchase</span>
+                            <small class="text-muted ms-2">Steam Gift Card</small>
+                        </div>
+                        <p class="mb-0">“Pilihan game dan gift card-nya lengkap. Admin fast response dan sangat membantu. Saya dapat banyak diskon saat sale Steam. Cocok banget buat streamer dan gamer aktif.”</p>
+                    </div>
+                </div>
+                <!-- Review 4 -->
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.4s">
+                    <div class="review-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="img/tim.jpg" alt="" class="reviewer-img me-3">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Timothy Ronald</h6>
+                                <small class="text-muted">Surabaya, Indonesia</small>
+                            </div>
+                            <span class="rating-badge text-white"><i class="fas fa-star me-1"></i>5.0</span>
+                        </div>
+                        <div class="mb-2">
+                            <span class="verified-badge text-white"><i class="fas fa-check me-1"></i>Verified Purchase</span>
+                            <small class="text-muted ms-2">Red Dead Redemption 2</small>
+                        </div>
+                        <p class="mb-0">“Store yang bisa dipercaya. Beli RDR2, key langsung masuk dan bisa dimainkan tanpa masalah. Harganya kompetitif dan pelayanannya cepat. Sekarang jadi langganan.”</p>
+                    </div>
+                </div>
+                <!-- Review 5 -->
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.5s">
+                    <div class="review-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="img/parb.jpg" alt="" class="reviewer-img me-3" style="background: #ddd;">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Prabowo Subianto
+</h6>
+                                <small class="text-muted">Sawit, Indonesia</small>
+                            </div>
+                            <span class="rating-badge text-white"><i class="fas fa-star me-1"></i>4.9</span>
+                        </div>
+                        <div class="mb-2">
+                            <span class="verified-badge text-white"><i class="fas fa-check me-1"></i>Verified Purchase</span>
+                            <small class="text-muted ms-2">GTA V</small>
+                        </div>
+                        <p class="mb-0">“Sesuai janji, pengiriman instan. Key GTA V langsung aktif dalam hitungan detik. Harganya jauh lebih murah dibanding toko lain. Sangat puas dengan pelayanannya.”</p>
+                    </div>
+                </div>
+                <!-- Review 6 -->
+                <div class="col-lg-6 wow fadeInUp" data-wow-delay="0.6s">
+                    <div class="review-card p-4">
+                        <div class="d-flex align-items-center mb-3">
+                            <img src="img/testimoni11.jpg" alt="" class="reviewer-img me-3" style="background: #ddd;">
+                            <div class="flex-grow-1">
+                                <h6 class="mb-0">Jokowi Widodo</h6>
+                                <small class="text-muted">Solo, Indonesia</small>
+                            </div>
+                            <span class="rating-badge text-white"><i class="fas fa-star me-1"></i>5.0</span>
+                        </div>
+                        <div class="mb-2">
+                            <span class="verified-badge text-white"><i class="fas fa-check me-1"></i>Verified Purchase</span>
+                            <small class="text-muted ms-2">Valorant Points</small>
+                        </div>
+                        <p class="mb-0">“Tempat top up Valorant Points terbaik. Proses cepat, aman, dan selalu ada promo. Website-nya juga mudah digunakan. Sangat direkomendasikan.”</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- Write Review CTA -->
+    <div class="container-xxl py-5">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 wow fadeInLeft">
+                    <h6 class="section-title bg-white text-primary px-3">SHARE</h6>
+                    <h1 class="mb-4">Share Your Experience</h1>
+                    <p class="mb-4">Have you purchased from us? We'd love to hear about your experience! Your feedback helps us improve and helps other gamers make informed decisions.</p>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <div class="text-center">
+                            <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 60px; height: 60px;">
+                                <i class="fas fa-shopping-cart fa-2x text-white"></i>
+                            </div>
+                            <p class="mb-0 small">1. Make a Purchase</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 60px; height: 60px;">
+                                <i class="fas fa-gamepad fa-2x text-white"></i>
+                            </div>
+                            <p class="mb-0 small">2. Play Your Game</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="rounded-circle bg-primary d-inline-flex align-items-center justify-content-center mb-2" style="width: 60px; height: 60px;">
+                                <i class="fas fa-star fa-2x text-white"></i>
+                            </div>
+                            <p class="mb-0 small">3. Leave a Review</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6 wow fadeInRight">
+                    <div class="bg-dark p-4 rounded">
+                        <h4 class="text-white mb-4"><i class="fas fa-pen me-2"></i>Write a Review</h4>
+                        <form>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <input type="text" class="form-control bg-transparent text-white" placeholder="Your Name">
+                                </div>
+                                <div class="col-md-6">
+                                    <input type="email" class="form-control bg-transparent text-white" placeholder="Your Email">
+                                </div>
+                                <div class="col-12">
+                                    <input type="text" class="form-control bg-transparent text-white" placeholder="Game Purchased">
+                                </div>
+                                <div class="col-12">
+                                    <label class="text-white mb-2">Your Rating</label>
+                                    <div class="d-flex gap-2">
+                                        <button type="button" class="btn btn-outline-warning"><i class="fas fa-star"></i></button>
+                                        <button type="button" class="btn btn-outline-warning"><i class="fas fa-star"></i></button>
+                                        <button type="button" class="btn btn-outline-warning"><i class="fas fa-star"></i></button>
+                                        <button type="button" class="btn btn-outline-warning"><i class="fas fa-star"></i></button>
+                                        <button type="button" class="btn btn-outline-warning"><i class="fas fa-star"></i></button>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <textarea class="form-control bg-transparent text-white" rows="4" placeholder="Share your experience..."></textarea>
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-primary w-100 py-3">Submit Review</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="container-fluid bg-dark text-light footer pt-5 mt-5 wow fadeIn" data-wow-delay="0.1s">
+        <div class="container py-5">
+            <div class="row g-5">
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Quick Links</h4>
+                    <a class="btn btn-link" href="about.html">About Us</a>
+                    <a class="btn btn-link" href="contact.html">Contact Us</a>
+                    <a class="btn btn-link" href="service.html">Services</a>
+                    <a class="btn btn-link" href="package.html">Game Store</a>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Contact</h4>
+                    <p class="mb-2"><i class="fa fa-map-marker-alt me-3"></i>Semarang, Jawa Tengah</p>
+                    <p class="mb-2"><i class="fa fa-phone-alt me-3"></i>+6287760573989</p>
+                    <p class="mb-2"><i class="fa fa-envelope me-3"></i>pemberani073@gmail.com</p>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h4 class="text-white mb-3">Follow Us</h4>
+                    <div class="d-flex pt-2">
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-outline-light btn-social" href=""><i class="fab fa-tiktok"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="copyright">
+                <div class="row">
+                    <div class="col-12 text-center">
+                        &copy; 2024 <a class="border-bottom" href="#">Gamer Store</a>. All Rights Reserved.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="bi bi-arrow-up"></i></a>
+
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="lib/wow/wow.min.js"></script>
+    <script src="lib/easing/easing.min.js"></script>
+    <script src="lib/waypoints/waypoints.min.js"></script>
+    <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
